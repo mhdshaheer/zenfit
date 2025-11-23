@@ -1,0 +1,36 @@
+import { Types } from "mongoose";
+
+export interface IUser {
+  _id?: Types.ObjectId;
+  fullName?: string;
+  username?: string;
+  email: string;
+  password?: string;
+  phone?: string;
+  dob?: Date;
+  gender?: "male" | "female" | "other";
+  role?: "admin" | "trainer" | "user";
+  status?: string;
+  profileImage?: string;
+  resume?: string;
+  resumeVerified?: boolean;
+}
+
+export interface IPassword {
+  currentPassword: string;
+  newPassword: string;
+}
+
+export interface GetUsersParams {
+  filter?: Record<string, any>;
+  page: number;
+  pageSize: number;
+  search?: string;
+  sortBy?: string;
+  sortOrder?: 1 | -1;
+}
+
+export interface ILoggedUser {
+  userId: string;
+  role: "user" | "trainer" | "admin";
+}
